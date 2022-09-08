@@ -84,3 +84,59 @@
 ### 6.Akses Di Web Browser Menggunakan ip:3000(portnya)
 
 ![](https://github.com/Angga6699/Stage2-Day1/blob/main/34.png)
+
+# Setup DNS Cloudflare
+
+### Buat VM Untuk Server Nginx
+
+![](https://github.com/Angga6699/Stage2-Day1/blob/main/36.png)
+
+![](https://github.com/Angga6699/Stage2-Day1/blob/main/38.png)
+
+### 1.Pertama, kita akan membuat dns record dulu di cloudflare
+
+![](https://github.com/Angga6699/Stage2-Day1/blob/main/40.png)
+
+### Isikan Ipv4 address dengan ip server nginx
+
+![](https://github.com/Angga6699/Stage2-Day1/blob/main/43.png)
+
+### 2.Lakukan instalasi nginx di server
+
+### sudo apt-get update
+### sudo apt-get install nginx
+
+![](https://github.com/Angga6699/Stage2-Day1/blob/main/44.png)
+
+![](https://github.com/Angga6699/Stage2-Day1/blob/main/45.png)
+
+### 3.Buat file konfigurasi baru di folder /etc/nginx/sites-enabled
+
+### sudo nano /etc/nginx/sites-enabled/rp-dumbflix.conf
+
+### Lalu isikan berikut
+
+server{
+    server_name <url-domain>;
+    location / {
+        proxy_pass http://<ip-server>:<port>;
+    }
+}
+
+![](https://github.com/Angga6699/Stage2-Day1/blob/main/46.png)
+
+![](https://github.com/Angga6699/Stage2-Day1/blob/main/47.png)
+
+### 4.sudo nginx -t
+
+![](https://github.com/Angga6699/Stage2-Day1/blob/main/48.png)
+
+### 5.Lakukan reload / restart ke service nginx
+
+### sudo systemctl reload nginx
+
+![](https://github.com/Angga6699/Stage2-Day1/blob/main/50.png)
+
+### 6.Cek url melalui browser
+
+![](https://github.com/Angga6699/Stage2-Day1/blob/main/53.png)
